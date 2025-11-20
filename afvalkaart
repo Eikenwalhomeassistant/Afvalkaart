@@ -1,0 +1,225 @@
+type: vertical-stack
+cards:
+  - type: horizontal-stack
+    cards:
+      - type: custom:button-card
+        entity: sensor.afvalinfo_thuis_gft
+        icon: mdi:leaf
+        name: GFT
+        show_state: false
+        show_label: true
+        label: |
+          [[[
+            // Herschik datum van DD-MM-YYYY naar YYYY-MM-DD
+            var parts = entity.state.split('-');
+            var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+            
+            var d = new Date(formattedDate);
+            var today = new Date();
+            today.setHours(0, 0, 0, 0); 
+            
+            if (isNaN(d)) {
+              return "Datum onbekend";
+            }
+            
+            var diff = Math.round((d - today) / 86400000);
+
+            // Progress dots
+            var total = 10;
+            var maxDays = 14; 
+            var filled = Math.max(0, total - Math.round((diff / maxDays) * total));
+            var dots = "";
+            for (var i = 0; i < total; i++) {
+              dots += i < filled ? "●" : "○";
+            }
+
+            return (
+              d.toLocaleDateString("nl-NL", { day:"numeric", month:"short" }) +
+              " • Over " + diff + "d" + "<br>" + dots
+            );
+          ]]]
+        styles:
+          card:
+            - background: "#052e16"
+            - border-radius: 16px
+            - padding: 20px
+            - box-shadow: none
+            - animation: |
+                [[[
+                  var parts = entity.state.split('-');
+                  var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                  var d = new Date(formattedDate);
+                  var today = new Date();
+                  today.setHours(0, 0, 0, 0); 
+                  var diff = Math.round((d - today) / 86400000);
+                  
+                  return (diff == 1 || diff == 0) ? "pulse_gft 1.5s infinite alternate" : "none";
+                ]]]
+          icon:
+            - color: "#22c55e"
+            - width: 42px
+          name:
+            - color: "#22c55e"
+            - font-size: 20px
+          label:
+            - font-size: 15px
+            - color: "#a7f3d0"
+            - text-align: left
+        card_mod:
+          style: |
+            @keyframes pulse_gft {
+              0% {
+                box-shadow: 0 0 10px 3px #22c55e;
+              }
+              100% {
+                box-shadow: 0 0 20px 8px #22c55e;
+              }
+            }
+      - type: custom:button-card
+        entity: sensor.afvalinfo_thuis_restafval
+        icon: mdi:recycle
+        name: REST
+        show_state: false
+        show_label: true
+        label: |
+          [[[
+            // Herschik datum van DD-MM-YYYY naar YYYY-MM-DD
+            var parts = entity.state.split('-');
+            var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+            
+            var d = new Date(formattedDate);
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (isNaN(d)) {
+              return "Datum onbekend";
+            }
+            
+            var diff = Math.round((d - today) / 86400000);
+
+            var total = 10;
+            var maxDays = 14;
+            var filled = Math.max(0, total - Math.round((diff / maxDays) * total));
+            var dots = "";
+            for (var i = 0; i < total; i++) {
+              dots += i < filled ? "●" : "○";
+            }
+
+            return (
+              d.toLocaleDateString("nl-NL", { day:"numeric", month:"short" }) +
+              " • Over " + diff + "d" + "<br>" + dots
+            );
+          ]]]
+        styles:
+          card:
+            - background: "#422006"
+            - border-radius: 16px
+            - padding: 20px
+            - box-shadow: none
+            - animation: |
+                [[[
+                  var parts = entity.state.split('-');
+                  var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                  var d = new Date(formattedDate);
+                  var today = new Date();
+                  today.setHours(0, 0, 0, 0); 
+                  var diff = Math.round((d - today) / 86400000);
+                  
+                  return (diff == 1 || diff == 0) ? "pulse_rest 1.5s infinite alternate" : "none";
+                ]]]
+          icon:
+            - color: "#fbbf24"
+            - width: 42px
+          name:
+            - color: "#fbbf24"
+            - font-size: 20px
+          label:
+            - font-size: 15px
+            - color: "#fde68a"
+            - text-align: left
+        card_mod:
+          style: |
+            @keyframes pulse_rest {
+              0% {
+                box-shadow: 0 0 10px 3px #fbbf24;
+              }
+              100% {
+                box-shadow: 0 0 20px 8px #fbbf24;
+              }
+            }
+      - type: custom:button-card
+        entity: sensor.afvalinfo_thuis_papier
+        icon: mdi:package-variant
+        name: PAPIER
+        show_state: false
+        show_label: true
+        label: |
+          [[[
+            // Herschik datum van DD-MM-YYYY naar YYYY-MM-DD
+            var parts = entity.state.split('-');
+            var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+            
+            var d = new Date(formattedDate);
+            var today = new Date();
+            today.setHours(0, 0, 0, 0);
+            
+            if (isNaN(d)) {
+              return "Datum onbekend";
+            }
+            
+            var diff = Math.round((d - today) / 86400000);
+
+            var total = 10;
+            var maxDays = 20;
+            var filled = Math.max(0, total - Math.round((diff / maxDays) * total));
+            var dots = "";
+            for (var i = 0; i < total; i++) {
+              dots += i < filled ? "●" : "○";
+            }
+
+            return (
+              d.toLocaleDateString("nl-NL", { day:"numeric", month:"short" }) +
+              " • Over " + diff + "d" + "<br>" + dots
+            );
+          ]]]
+        styles:
+          card:
+            - background: "#1e1b4b"
+            - border-radius: 16px
+            - padding: 20px
+            - box-shadow: none
+            - animation: |
+                [[[
+                  var parts = entity.state.split('-');
+                  var formattedDate = parts[2] + '-' + parts[1] + '-' + parts[0];
+                  var d = new Date(formattedDate);
+                  var today = new Date();
+                  today.setHours(0, 0, 0, 0); 
+                  var diff = Math.round((d - today) / 86400000);
+                  
+                  return (diff == 1 || diff == 0) ? "pulse_papier 1.5s infinite alternate" : "none";
+                ]]]
+          icon:
+            - color: "#818cf8"
+            - width: 42px
+          name:
+            - color: "#818cf8"
+            - font-size: 20px
+          label:
+            - font-size: 15px
+            - color: "#c7d2fe"
+            - text-align: left
+        card_mod:
+          style: |
+            @keyframes pulse_papier {
+              0% {
+                box-shadow: 0 0 10px 3px #818cf8;
+              }
+              100% {
+                box-shadow: 0 0 20px 8px #818cf8;
+              }
+            }
+grid_options:
+  columns: full
+  rows: auto
+title: Afvalkaart
